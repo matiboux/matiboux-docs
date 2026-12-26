@@ -1,5 +1,4 @@
 import { defineConfig, envField } from 'astro/config'
-import svelte from '@astrojs/svelte'
 import starlight from '@astrojs/starlight'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -11,12 +10,11 @@ export default defineConfig({
 		assetsPrefix: process.env.ASTRO_ASSETS_PREFIX || undefined,
 	},
 	integrations: [
-		svelte(),
 		starlight({
 			title: 'Matiboux Docs',
-			// description: 'Documentation website with Starlight',
+			description: "Documentation site for Matiboux's projects.",
 			editLink: {
-				baseUrl: 'https://github.com/matiboux/matiboux-docs/edit/main/app/app/',
+				baseUrl: 'https://github.com/matiboux/matiboux-docs/edit/main/app/',
 			},
 			// Sidebar is overridden in this project
 			// Set config to empty here to avoid useless computation
@@ -63,12 +61,12 @@ export default defineConfig({
 	},
 	env: {
 		schema: {
-			// Deployment configuration
+			// Deployment
 			APP_ENV: envField.enum({ context: 'client', access: 'public', optional: true, values: ['dev', 'test', 'prod'], default: 'prod' }),
 			GITHUB_REPOSITORY_URL: envField.string({ context: 'client', access: 'public', optional: true }),
 			GITHUB_SHA: envField.string({ context: 'client', access: 'public', optional: true }),
 			VERSION_TAG: envField.string({ context: 'client', access: 'public', optional: true }),
-			// Application configuration
+			// Application (app env vars)
 			// Add env vars for your application here.
 		},
 		validateSecrets: true,
